@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Sample data lives in `src/data/simak.ts` and pages read it directly; why: one place to swap for real data later.
+- UI copy, route paths and domain identifiers are in Indonesian; why: the app is for Indonesian students.
+- Dates are ISO strings formatted through `src/lib/tanggal.ts` (UTC math, no `Intl`/`new Date()` for "today"); why: avoids server/browser mismatches.

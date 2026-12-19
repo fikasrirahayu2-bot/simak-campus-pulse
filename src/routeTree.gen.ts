@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JadwalRouteImport } from './routes/jadwal'
+import { Route as KalenderRouteImport } from './routes/kalender'
+import { Route as PengumumanRouteImport } from './routes/pengumuman'
+import { Route as PerubahanJadwalRouteImport } from './routes/perubahan-jadwal'
+import { Route as TugasRouteImport } from './routes/tugas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JadwalRoute = JadwalRouteImport.update({
+  id: '/jadwal',
+  path: '/jadwal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KalenderRoute = KalenderRouteImport.update({
+  id: '/kalender',
+  path: '/kalender',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengumumanRoute = PengumumanRouteImport.update({
+  id: '/pengumuman',
+  path: '/pengumuman',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerubahanJadwalRoute = PerubahanJadwalRouteImport.update({
+  id: '/perubahan-jadwal',
+  path: '/perubahan-jadwal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TugasRoute = TugasRouteImport.update({
+  id: '/tugas',
+  path: '/tugas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/jadwal': typeof JadwalRoute
+  '/kalender': typeof KalenderRoute
+  '/pengumuman': typeof PengumumanRoute
+  '/perubahan-jadwal': typeof PerubahanJadwalRoute
+  '/tugas': typeof TugasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/jadwal': typeof JadwalRoute
+  '/kalender': typeof KalenderRoute
+  '/pengumuman': typeof PengumumanRoute
+  '/perubahan-jadwal': typeof PerubahanJadwalRoute
+  '/tugas': typeof TugasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/jadwal': typeof JadwalRoute
+  '/kalender': typeof KalenderRoute
+  '/pengumuman': typeof PengumumanRoute
+  '/perubahan-jadwal': typeof PerubahanJadwalRoute
+  '/tugas': typeof TugasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/jadwal'
+    | '/kalender'
+    | '/pengumuman'
+    | '/perubahan-jadwal'
+    | '/tugas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/jadwal'
+    | '/kalender'
+    | '/pengumuman'
+    | '/perubahan-jadwal'
+    | '/tugas'
+  id:
+    | '__root__'
+    | '/'
+    | '/jadwal'
+    | '/kalender'
+    | '/pengumuman'
+    | '/perubahan-jadwal'
+    | '/tugas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  JadwalRoute: typeof JadwalRoute
+  KalenderRoute: typeof KalenderRoute
+  PengumumanRoute: typeof PengumumanRoute
+  PerubahanJadwalRoute: typeof PerubahanJadwalRoute
+  TugasRoute: typeof TugasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jadwal': {
+      id: '/jadwal'
+      path: '/jadwal'
+      fullPath: '/jadwal'
+      preLoaderRoute: typeof JadwalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kalender': {
+      id: '/kalender'
+      path: '/kalender'
+      fullPath: '/kalender'
+      preLoaderRoute: typeof KalenderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengumuman': {
+      id: '/pengumuman'
+      path: '/pengumuman'
+      fullPath: '/pengumuman'
+      preLoaderRoute: typeof PengumumanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perubahan-jadwal': {
+      id: '/perubahan-jadwal'
+      path: '/perubahan-jadwal'
+      fullPath: '/perubahan-jadwal'
+      preLoaderRoute: typeof PerubahanJadwalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tugas': {
+      id: '/tugas'
+      path: '/tugas'
+      fullPath: '/tugas'
+      preLoaderRoute: typeof TugasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  JadwalRoute: JadwalRoute,
+  KalenderRoute: KalenderRoute,
+  PengumumanRoute: PengumumanRoute,
+  PerubahanJadwalRoute: PerubahanJadwalRoute,
+  TugasRoute: TugasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
