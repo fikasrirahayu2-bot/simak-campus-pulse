@@ -6,13 +6,13 @@ export const SEMESTER_AKTIF = "Semester Ganjil 2026/2027";
 export const MINGGU_KE = 15;
 
 export const mahasiswa = {
-  nama: "Nadia Putri Ramadhani",
-  panggilan: "Nadia",
-  inisial: "NP",
-  nim: "2410511042",
-  prodi: "S1 Sistem Informasi",
-  fakultas: "Fakultas Ilmu Komputer",
-  semester: 5,
+  nama: "Fika Sri Rahayu",
+  panggilan: "Fika",
+  inisial: "FR",
+  nim: "2610201015",
+  prodi: "Manajemen Pendidikan Islam",
+  fakultas: "Fakultas Tarbiyah dan Keguruan",
+  semester: 2,
   dosenWali: "Dr. Rina Kusumawati, M.Kom.",
   ipk: 3.72,
   sksLulus: 82,
